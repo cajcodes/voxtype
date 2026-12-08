@@ -71,6 +71,7 @@ async fn main() -> anyhow::Result<()> {
             .with_writer(std::io::stderr)
             .init();
     }
+    voxtype::logging::route_native_logs();
 
     // Every command that writes the config goes through default_path(), so
     // point it at --config before anything runs.

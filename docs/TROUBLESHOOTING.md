@@ -2657,7 +2657,15 @@ RUST_LOG=voxtype::transcribe=debug voxtype
 
 # Output issues
 RUST_LOG=voxtype::output=debug voxtype
+
+# libasound's own error lines (printed while it probes devices)
+RUST_LOG=voxtype::alsa=debug voxtype
+
+# whisper.cpp's model loading, GPU backend and buffer sizes
+RUST_LOG=voxtype=info,whisper_rs=info,warn voxtype
 ```
+
+libasound and whisper.cpp write to voxtype's log, not straight to stderr, so `-q` and `RUST_LOG` apply to them too. At the default level whisper.cpp's warnings and errors show and libasound's lines do not (voxtype reports a device it cannot open itself): the `ALSA lib ... unable to open slave` and `whisper_init_state: ...` lines that used to fill the journal on every recording are hidden until you ask for them as above.
 
 ### Log to file
 
